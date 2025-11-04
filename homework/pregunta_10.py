@@ -20,3 +20,14 @@ def pregunta_10():
 
 
     """
+    with open('files/input/data.csv', 'r') as file:
+        resultado = []
+        for line in file:
+            columns = line.strip().split('\t')
+            letra = columns[0]
+            col4 = columns[3]
+            col5 = columns[4]
+            count_col4 = len(col4.split(','))
+            count_col5 = len(col5.split(','))
+            resultado.append((letra, count_col4, count_col5))
+        return resultado

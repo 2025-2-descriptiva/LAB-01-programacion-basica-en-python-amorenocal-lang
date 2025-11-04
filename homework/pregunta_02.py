@@ -15,3 +15,10 @@ def pregunta_02():
     [('A', 8), ('B', 7), ('C', 5), ('D', 6), ('E', 14)]
 
     """
+    with open('files/input/data.csv', 'r') as file:
+        count = {}
+        for line in file:
+            columns = line.strip().split('\t')
+            letra = columns[0]
+            count[letra] = count.get(letra, 0) + 1
+        return sorted(count.items())

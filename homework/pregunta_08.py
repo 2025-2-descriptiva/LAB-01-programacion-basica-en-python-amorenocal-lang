@@ -27,3 +27,17 @@ def pregunta_08():
      (9, ['A', 'B', 'C', 'E'])]
 
     """
+    with open('files/input/data.csv', 'r') as file:
+        valores = {}
+        for line in file:
+            columns = line.strip().split('\t')
+            letra = columns[0]
+            numero = int(columns[1])
+            if numero not in valores:
+                valores[numero] = set()
+            valores[numero].add(letra)
+        resultado = []
+        for numero in sorted(valores.keys()):
+            letras_ordenadas = sorted(list(valores[numero]))
+            resultado.append((numero, letras_ordenadas))
+        return resultado

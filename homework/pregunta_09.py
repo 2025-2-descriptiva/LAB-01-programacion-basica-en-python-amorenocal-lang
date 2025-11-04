@@ -24,3 +24,13 @@ def pregunta_09():
      'jjj': 18}}
 
     """
+    with open('files/input/data.csv', 'r') as file:
+        count = {}
+        for line in file:
+            columns = line.strip().split('\t')
+            diccionario = columns[4]
+            pares = diccionario.split(',')
+            for par in pares:
+                clave = par.split(':')[0]
+                count[clave] = count.get(clave, 0) + 1
+        return dict(sorted(count.items()))

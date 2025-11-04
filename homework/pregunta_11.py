@@ -16,3 +16,12 @@ def pregunta_11():
 
 
     """
+    with open('files/input/data.csv', 'r') as file:
+        sumas = {}
+        for line in file:
+            columns = line.strip().split('\t')
+            valor = int(columns[1])
+            letras = columns[3].split(',')
+            for letra in letras:
+                sumas[letra] = sumas.get(letra, 0) + valor
+        return dict(sorted(sumas.items()))

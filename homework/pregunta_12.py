@@ -15,3 +15,16 @@ def pregunta_12():
     {'A': 177, 'B': 187, 'C': 114, 'D': 136, 'E': 324}
 
     """
+    with open('files/input/data.csv', 'r') as file:
+        sumas = {}
+        for line in file:
+            columns = line.strip().split('\t')
+            letra = columns[0]
+            diccionario = columns[4]
+            pares = diccionario.split(',')
+            suma_fila = 0
+            for par in pares:
+                valor = int(par.split(':')[1])
+                suma_fila += valor
+            sumas[letra] = sumas.get(letra, 0) + suma_fila
+        return dict(sorted(sumas.items()))

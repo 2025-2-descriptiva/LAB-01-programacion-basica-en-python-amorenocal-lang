@@ -26,3 +26,11 @@ def pregunta_04():
      ('12', 3)]
 
     """
+    with open('files/input/data.csv', 'r') as file:
+        count_mes = {}
+        for line in file:
+            columns = line.strip().split('\t')
+            fecha = columns[2]
+            mes = fecha.split('-')[1]
+            count_mes[mes] = count_mes.get(mes, 0) + 1
+        return sorted(count_mes.items())

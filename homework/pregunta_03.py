@@ -15,3 +15,11 @@ def pregunta_03():
     [('A', 53), ('B', 36), ('C', 27), ('D', 31), ('E', 67)]
 
     """
+    with open('files/input/data.csv', 'r') as file:
+        sumas = {}
+        for line in file:
+            columns = line.strip().split('\t')
+            letra = columns[0]
+            valor = int(columns[1])
+            sumas[letra] = sumas.get(letra, 0) + valor
+        return sorted(sumas.items())
